@@ -346,11 +346,13 @@ import { FeedbackModule } from './platform-feedback/feedback.module';
     RouterModule.forRoot([
       {
         path: 'resetPassword',
-        component: ResetComponent
+        component: ResetComponent,
+        data: { title: 'Helpline 104 | Reset password' }
       },
       {
         path: '',
-        component: loginContentClass
+        component: loginContentClass,
+        data: { title: 'Helpline 104 | Login' }
       },
       // {
       //   path: 'InnerpageComponent',
@@ -367,12 +369,14 @@ import { FeedbackModule } from './platform-feedback/feedback.module';
 
       {
         path: 'setQuestions',
-        component: SetSecurityQuestionsComponent
+        component: SetSecurityQuestionsComponent,
+        data: { title: 'Helpline 104 | Security questions' }
       },
       {
         path: 'outboundcall',
         component: AgentOutbondcallComponent,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | Outbound call' }
       },
       // {
       //   path: 'dashboard',
@@ -382,43 +386,51 @@ import { FeedbackModule } from './platform-feedback/feedback.module';
       {
         path: 'MultiRoleScreenComponent',
         component: MultiRoleScreenComponent,
+        data: { title: 'Helpline 104' },
         //canActivate: [AuthGuard],
         children: [
           {
             path: '',
             component: ServiceRoleSelectionComponent,
-            canActivate: [AuthGuard]
+            canActivate: [AuthGuard],
+            data: { title: 'Helpline 104 | Role selection' }
           },
           {
             path: 'dashboard',
             component: dashboardContentClass,
-            canActivate: [AuthGuard]
+            canActivate: [AuthGuard],
+            data: { title: 'Helpline 104 | Dashboard' }
           },
           {
             path: 'InnerpageComponent',
             component: InnerpageComponent,
-            canActivate: [AuthGuard]
+            canActivate: [AuthGuard],
+            data: { title: 'Helpline 104 | Workspace' }
 
           },
           {
             path: 'RedirectToInnerpageComponent',
             component: InnerpageComponent,
             canActivate: [AuthGuard2],
+            data: { title: 'Helpline 104 | Workspace' },
           },
           {
             path: 'InnerpageComp',
             component: InnerpageComponent,
             canActivate: [AuthGuard2],
+            data: { title: 'Helpline 104 | Workspace' },
           },
           {
             path: 'OutboundWorkList',
             component: OutbondWorklistComponent,
-            canActivate: [AuthGuard]
+            canActivate: [AuthGuard],
+            data: { title: 'Helpline 104 | Outbound worklist' }
           },
           {
             path: 'Closure',
             component: ClosureComponent,
-            canActivate: [AuthGuard2]
+            canActivate: [AuthGuard2],
+            data: { title: 'Helpline 104 | Closure' }
           },
           // {
           //   path: 'Appointment',
@@ -429,7 +441,8 @@ import { FeedbackModule } from './platform-feedback/feedback.module';
       },
       {
         path: 'setPassword',
-        component: SetPasswordComponent
+        component: SetPasswordComponent,
+        data: { title: 'Helpline 104 | Set password' }
       },
       {
         path: '',
@@ -440,32 +453,38 @@ import { FeedbackModule } from './platform-feedback/feedback.module';
         path: 'DiabeticScreeningComponent',
         component: DiabeticScreeningComponent,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | Screening' },
         // DiseaseScreeningComponent
       },
       {
         path: 'bpScreeningComponent',
         component: BPScreeningComponent,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | BP screening' },
         // DiseaseScreeningComponent
       },
       {
         path: 'insert',
         component: InsertComplaintComponent,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | Complaint' },
       },
       {
         path: 'counsellingCasesheet',
         component: Co_104_Component,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | Counselling' },
       },
       {
         path: 'closureScreen',
         component: ClosureComponent,
         canActivate: [AuthGuard],
+        data: { title: 'Helpline 104 | Closure' },
       },
       {
         path: 'feedback',
-        component:FeedbackPublicPageComponent
+        component:FeedbackPublicPageComponent,
+        data: { title: 'Helpline 104 | Feedback' }
       },
       
     ]),

@@ -22,9 +22,11 @@
 
 
 import { Component, OnInit  } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import 'rxjs/Rx';
+import 'rxjs/add/operator/filter';
 import { SecurityInterceptedHttp } from './http.securityinterceptor';
 import { InterceptedHttp } from './http.interceptor';
 //import {TranslateService} from '@ngx-translate/core';
@@ -47,7 +49,11 @@ export class AppComponent {
 
   isConnected: Observable<boolean>;
 
-  constructor(private httpInterceptor: InterceptedHttp, private securityInterceptor: SecurityInterceptedHttp){
+  constructor(
+    private httpInterceptor: InterceptedHttp,
+    private securityInterceptor: SecurityInterceptedHttp,
+    private router: Router
+  ){
     this.isConnected = Observable.merge(
       Observable.of(navigator.onLine),
       Observable.fromEvent(window, 'online').map(() => true),
@@ -58,6 +64,18 @@ export class AppComponent {
       this.httpInterceptor.onlineFlag = bool;
       this.securityInterceptor.onlineFlag = bool;
     });
+
+    const defaultTitle = 'Helpline 104 | AMRIT';
+    this.router.events
+      .filter((event) => event instanceof NavigationEnd)
+      .subscribe(() => {
+        let route = this.router.routerState.root;
+        while (route.firstChild) {
+          route = route.firstChild;
+        }
+        const t = route.snapshot.data['title'];
+        document.title = (t && typeof t === 'string') ? t : defaultTitle;
+      });
   }
   
 }
