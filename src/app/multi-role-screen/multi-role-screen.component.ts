@@ -70,6 +70,8 @@ export class MultiRoleScreenComponent implements OnInit {
   language_file_path: any = "./assets/";
   currentLanguageSet: any;
   app_language: any;
+  /** Persists last chosen UI language across browser sessions (best-effort). */
+  private readonly preferredLanguageStorageKey = "104_preferred_interface_language";
 
   constructor(
     private sessionstorage:sessionStorageService,
@@ -292,6 +294,13 @@ export class MultiRoleScreenComponent implements OnInit {
     if (this.sessionstorage.getItem("setLanguage") != null) {
       this.changeLanguage(this.sessionstorage.getItem("setLanguage"));
     } else {
+      try {
+        const preferred = localStorage.getItem(this.preferredLanguageStorageKey);
+        if (preferred) {
+          this.changeLanguage(preferred);
+          return;
+        }
+      } catch (_) { /* localStorage unavailable */ }
       this.changeLanguage(this.app_language);
     }
   }
@@ -321,6 +330,9 @@ export class MultiRoleScreenComponent implements OnInit {
     console.log("language is ", response);
     this.currentLanguageSet = response[language];
     this.sessionstorage.setItem("setLanguage", language);
+    try {
+      localStorage.setItem(this.preferredLanguageStorageKey, language);
+    } catch (_) { /* ignore quota / privacy mode */ }
     if (this.currentLanguageSet) {
     this.languageArray.forEach((item) => {
     if (item.languageName === language) {
