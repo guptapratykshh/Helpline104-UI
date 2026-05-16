@@ -49,6 +49,8 @@ import { sessionStorageService } from "app/services/sessionStorageService/sessio
   styleUrls: ["./multi-role-screen.component.css"],
 })
 export class MultiRoleScreenComponent implements OnInit {
+  /** Calendar year shown next to copyright in the footer. */
+  readonly copyrightYear = new Date().getFullYear();
   current_role: any;
   current_service: any;
   id: any;
