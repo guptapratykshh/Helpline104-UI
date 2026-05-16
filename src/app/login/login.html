@@ -34,7 +34,7 @@
             </div>
             <div class="row">
               <div class="col-xs-12 col-md-12 col-sm-12">
-              <button md-raised-button color="primary" type="submit" class="full-width largeBtn" [ngClass]="{disabledLoginButton: (enableCaptcha && (!captchaToken || f.form.invalid)) || (!enableCaptcha && f.form.invalid)}" [disabled]="(enableCaptcha && (!captchaToken || f.form.invalid)) || (!enableCaptcha && f.form.invalid)">Login</button>
+              <button md-raised-button color="primary" type="submit" class="full-width largeBtn" [ngClass]="{disabledLoginButton: loginSubmitting || (enableCaptcha && (!captchaToken || f.form.invalid)) || (!enableCaptcha && f.form.invalid)}" [disabled]="loginSubmitting || (enableCaptcha && (!captchaToken || f.form.invalid)) || (!enableCaptcha && f.form.invalid)">{{ loginSubmitting ? 'Signing in...' : 'Login' }}</button>
               </div>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 t-a-c"><span class="error_text" name="message">{{loginResult}}</span></div>

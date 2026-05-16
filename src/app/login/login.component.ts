@@ -58,6 +58,8 @@ export class loginContentClass implements OnInit {
   encryptpassword: any;
   captchaToken: string;
   enableCaptcha = environment.enableCaptcha;
+  /** True while a login or pre-session logout request is in flight (avoid double submit). */
+  loginSubmitting = false;
 
   constructor(
     public loginservice: loginService,
@@ -204,11 +206,13 @@ export class loginContentClass implements OnInit {
 
 
   login(doLogOut) {
-    
+    this.loginSubmitting = true;
+    this.loginResult = "";
     this.encryptpassword = this.encrypt(this.Key_IV, this.password);
     this.loginservice
       .authenticateUser(this.userID, this.encryptpassword, doLogOut,this.enableCaptcha ? this.captchaToken : undefined)
       .finally(() => {
+        this.loginSubmitting = false;
         this.resetCaptcha();
       })
       .subscribe(
@@ -228,6 +232,8 @@ export class loginContentClass implements OnInit {
   }
 
   loginUser(doLogOut) {
+    this.loginSubmitting = true;
+    this.loginResult = "";
     this.loginservice
     .userLogOutFromPreviousSession(this.userID)
     .subscribe(
@@ -236,6 +242,7 @@ export class loginContentClass implements OnInit {
     this.loginservice
       .authenticateUser(this.userID, this.encryptpassword, doLogOut,this.enableCaptcha ? this.captchaToken : undefined)
       .finally(() => {
+        this.loginSubmitting = false;
         this.resetCaptcha();
       })
       .subscribe(
@@ -255,9 +262,13 @@ export class loginContentClass implements OnInit {
       }
       else
       {
+            this.loginSubmitting = false;
             this.alertMessage.alert(userLogOutRes.errorMessage, 'error');
             this.resetCaptcha();
       }
+      },
+      (err) => {
+        this.loginSubmitting = false;
       });
   }
 
