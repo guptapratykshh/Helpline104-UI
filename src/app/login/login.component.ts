@@ -42,6 +42,8 @@ import { CaptchaComponent } from "app/captcha/captcha.component";
 })
 export class loginContentClass implements OnInit {
   @ViewChild('captchaCmp') captchaCmp: CaptchaComponent | undefined;
+  /** Calendar year in login footer copyright line. */
+  readonly copyrightYear = new Date().getFullYear();
   model: any = {};
   userID: any;
   password: any;
